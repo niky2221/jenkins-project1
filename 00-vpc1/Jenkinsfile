@@ -1,0 +1,40 @@
+pipeline {
+    agent { label 'AGENT-1' }
+
+
+    stages {
+        stage ('create infra') {
+            steps {
+                script {
+                  withAWS (region: 'us-east-1', credentials: 'aws-creds') {
+                    sh """
+                        cd 00-vpc1
+                        terraform init -reconfigure
+                    """
+                  }
+                } 
+            }
+        }
+        stage( 'plan' ) {
+            steps {
+                script {
+                 withAWS (region: 'us-east-1', credentials: 'aws-creds') {
+                    sh """
+                        cd 00-vpc1
+                        terraform plan
+                    """
+                 }
+                }
+            }
+        }
+        stage('Test2') {
+            steps {
+                script{
+                    sh """
+                        echo "Hello, this is test"
+                    """
+                }
+            }
+        }
+    }
+}
