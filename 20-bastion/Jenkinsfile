@@ -48,7 +48,7 @@ pipeline {
                 expression {params.ACTION == 'APPLY'}
             }
             steps {
-                build job '30-rds', parameters: [string(name: 'ACTION', value: 'APPLY')], wait: false
+                build job: '30-rds', parameters: [string(name: 'ACTION', value: 'APPLY')], wait: false
             }
         }
         stage ('trigger') {
@@ -56,7 +56,7 @@ pipeline {
                 expression {params.ACTION == 'APPLY'}
             }
             steps {
-                build job '40-eks', parameters: [string(name: 'ACTION', value: 'APPLY')], wait: false
+                build job: '40-eks', parameters: [string(name: 'ACTION', value: 'APPLY')], wait: false
             }
         }
     }
