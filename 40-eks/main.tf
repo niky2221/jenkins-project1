@@ -1,6 +1,7 @@
 resource "aws_key_pair" "eks" {
   key_name   = "eks"
-  public_key = file("C:\\Users\\enuga\\.ssh\\eks.pub")
+  public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF5rs/5T4EZuf6ZcRHeM6VrA2vNlqObTHX7UgyMir8br enuga@Niranjan"
+
 }
 
 
