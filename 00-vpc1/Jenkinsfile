@@ -1,5 +1,11 @@
 pipeline {
     agent { label 'AGENT-1' }
+    parameters {
+        choice (name: 'ACTION', choices: ['APPLY', 'DESTROY'], description: 'choose action what you need?' )
+    }
+    options {
+        disableConcurrentBuilds()
+    }
 
 
     stages {
@@ -27,14 +33,40 @@ pipeline {
                 }
             }
         }
-        stage('Test2') {
+        stage('apply') {
+            input {
+                message "should we continue?"
+                ok "approve"
+            }
             steps {
                 script{
+                 withAWS (region: 'us-east-1', credentials: 'aws-creds') {
                     sh """
-                        echo "Hello, this is test"
+                        cd 00-vpc1
+                        terraform apply -auto-approve
                     """
+                 }
                 }
             }
+        }
+        stage('trigger sg') {
+            when {
+                expression {params.ACTION == 'APPLY'}
+            }
+            steps {
+                build job: '10-sg', parameters: [string(name: 'ACTION', value: 'APPLY')], wait: false 
+            }
+        }
+    }
+    post {
+        always {
+            echo "creating infrastructure"
+        }
+        success {
+            echo "infra created successfully"
+        }
+        failure {
+            echo "infra created failure"
         }
     }
 }

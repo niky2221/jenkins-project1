@@ -1,0 +1,64 @@
+pipeline {
+    agent { label 'AGENT-1' }
+    parameters {
+        choice (name: 'ACTION', choices: ['APPLY', 'DESTROY'], description: 'choose action what you need?' )
+    }
+    options {
+        disableConcurrentBuilds()
+    }
+
+
+    stages {
+        stage ('create infra') {
+            steps {
+                script {
+                  withAWS (region: 'us-east-1', credentials: 'aws-creds') {
+                    sh """
+                        cd 10-sg
+                        terraform init -reconfigure
+                    """
+                  }
+                } 
+            }
+        }
+        stage( 'plan' ) {
+            steps {
+                script {
+                 withAWS (region: 'us-east-1', credentials: 'aws-creds') {
+                    sh """
+                        cd 10-sg
+                        terraform plan
+                    """
+                 }
+                }
+            }
+        }
+        stage('apply') {
+            input {
+                message "should we continue?"
+                ok "approve"
+            }
+            steps {
+                script{
+                 withAWS (region: 'us-east-1', credentials: 'aws-creds') {
+                    sh """
+                        cd 10-sg
+                        terraform apply -auto-approve
+                    """
+                 }
+                }
+            }
+        }
+    }
+    post {
+        always {
+            echo "creating infrastructure"
+        }
+        success {
+            echo "infra created successfully"
+        }
+        failure {
+            echo "infra created failure"
+        }
+    }
+}
