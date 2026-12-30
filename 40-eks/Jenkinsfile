@@ -68,6 +68,7 @@ pipeline {
     post {
         always {
             echo 'creating eks'
+            deleteDir()
         }
         success {
             echo 'eks created successfully'
