@@ -11,7 +11,7 @@ module "eks" {
 
   #name               = local.common_name
   name               = "${var.project}"
-  kubernetes_version = "1.34"
+  kubernetes_version = "1.37"
   create_node_security_group = false
   create_security_group = false
   node_security_group_id = data.aws_ssm_parameter.eks_node_group_sg_id.value
@@ -48,7 +48,7 @@ module "eks" {
       kubernetes_version = var.blue_version
       # Starting on 1.30, AL2023 is the default AMI type for EKS managed node groups
       ami_type       = "AL2023_x86_64_STANDARD"
-      instance_types = ["t3.small", "t3.medium", "m5.xlarge"]
+      instance_types = ["t3.medium", "m5.xlarge"]
       capacity_type = "SPOT"
       key_name = aws_key_pair.eks.key_name
 

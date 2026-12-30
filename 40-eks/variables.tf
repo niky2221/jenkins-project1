@@ -26,7 +26,7 @@ variable "enable_blue" {
 }
 
 variable "blue_version" {
-    default = "1.34"
+    default = "1.37"
 }
 
 # variable "enable_green" {
