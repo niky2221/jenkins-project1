@@ -3,6 +3,7 @@ resource "aws_instance" "bastion" {
   vpc_security_group_ids = [data.aws_ssm_parameter.bastion_sg_id.value]
   instance_type = "t3.micro"
   subnet_id = local.public_subnet_ids
+  iam_instance_profile = aws_iam_instance_profile.bastion.name
 
   # 20GB is not enough
   root_block_device {

@@ -37,7 +37,12 @@ pipeline {
                     withAWS (region: 'us-east-1', credentials: 'aws-creds') {
                         sh """
                             cd 30-rds
-                            terraform apply -auto-approve
+                            if [ ${params.ACTION} == 'APPLY' ]
+                            then
+                                terraform apply -auto-approve
+                            else
+                                terraform destroy -auto-approve
+                            fi
                         """
                     }
                 }
@@ -47,6 +52,7 @@ pipeline {
     post {
         always {
             echo 'creating rds'
+            deleteDir()
         }
         success {
             echo 'rds created successfully'
