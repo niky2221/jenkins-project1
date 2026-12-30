@@ -43,20 +43,24 @@ pipeline {
                 }
             }
         }
-        stage ('trigger rds') {
-            when {
-                expression {params.ACTION == 'APPLY'}
-            }
-            steps {
-                build job: '30-rds', parameters: [string(name: 'ACTION', value: 'APPLY')], wait: false
-            }
-        }
-        stage ('trigger eks') {
-            when {
-                expression {params.ACTION == 'APPLY'}
-            }
-            steps {
-                build job: '40-eks', parameters: [string(name: 'ACTION', value: 'APPLY')], wait: false
+        stage('parallel') {
+            parallel {
+                stage ('trigger rds') {
+                    when {
+                        expression {params.ACTION == 'APPLY'}
+                    }
+                    steps {
+                        build job: '30-rds', parameters: [string(name: 'ACTION', value: 'APPLY')], wait: false
+                    }
+                }
+                stage ('trigger eks') {
+                    when {
+                        expression {params.ACTION == 'APPLY'}
+                    }
+                    steps {
+                        build job: '40-eks', parameters: [string(name: 'ACTION', value: 'APPLY')], wait: false
+                    }
+                }
             }
         }
     }
