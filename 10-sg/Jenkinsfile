@@ -43,7 +43,12 @@ pipeline {
                  withAWS (region: 'us-east-1', credentials: 'aws-creds') {
                     sh """
                         cd 10-sg
-                        terraform apply -auto-approve
+                        if [ ${params.ACTION} == 'APPLY' ]
+                        then
+                            terraform apply -auto-approve
+                        else
+                            terraform destroy -auto-approve
+                        fi
                     """
                  }
                 }
