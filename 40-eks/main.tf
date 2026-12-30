@@ -48,13 +48,14 @@ module "eks" {
       kubernetes_version = var.blue_version
       # Starting on 1.30, AL2023 is the default AMI type for EKS managed node groups
       ami_type       = "AL2023_x86_64_STANDARD"
-      instance_types = ["t3.medium", "m5.xlarge"]
-      capacity_type = "SPOT"
+      instance_types = ["c7i-flex.large", "t3.small"]
+      capacity_type = "ON_DEMAND"
       key_name = aws_key_pair.eks.key_name
 
       iam_role_additional_policies = {
         EBS = "arn:aws:iam::aws:policy/AmazonEBSCSIDriverPolicyV2"
         EFS = "arn:aws:iam::aws:policy/service-role/AmazonEFSCSIDriverPolicy"
+        EKS = "arn:aws:iam::aws:policy/AmazonEKSAdminViewPolicy"
       }
       min_size     = 2
       max_size     = 5
