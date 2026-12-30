@@ -31,17 +31,17 @@ pipeline {
                 }
             }
         }
-        stage ('apply') {
+        stage ('apply or destroy') {
             steps {
                 script {
                     withAWS (region: 'us-east-1', credentials: 'aws-creds') {
                         sh """
                             cd 40-eks
-                            if [ "ACTION" = "APPLY"]
+                            if [ ${params.ACTION} == 'APPLY' ]
                             then
-                            terraform apply -auto-approve
-                            elif
-                            terraform destroy -auto-approve
+                                terraform apply -auto-approve
+                            else
+                                terraform destroy -auto-approve
                             fi
                         """
                     }
