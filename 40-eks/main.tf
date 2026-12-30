@@ -55,7 +55,6 @@ module "eks" {
       iam_role_additional_policies = {
         EBS = "arn:aws:iam::aws:policy/AmazonEBSCSIDriverPolicyV2"
         EFS = "arn:aws:iam::aws:policy/service-role/AmazonEFSCSIDriverPolicy"
-        EKS = "arn:aws:iam::aws:policy/AmazonEKSAdminViewPolicy"
       }
       min_size     = 2
       max_size     = 5
